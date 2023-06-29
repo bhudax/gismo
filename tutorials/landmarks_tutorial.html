@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landmarks Tutorial &mdash; GISMO 0.4.3 documentation</title>
+      <link rel="stylesheet" href="../_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="../_static/nbsphinx-code-cells.css" type="text/css" />
+    <link rel="shortcut icon" href="../_static/favicon.ico"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js"></script>
+        <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+        <script src="../_static/doctools.js"></script>
+        <script src="../_static/sphinx_highlight.js"></script>
+        <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+        <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+        <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reference" href="../reference.html" />
+    <link rel="prev" title="DBLP exploration" href="tutorial_dblp.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html">
+            
+              <img src="../_static/logo-line.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                0.4.3
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../readme.html">A Generic Information Search… With a Mind of its Own!</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../installation.html">Installation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="tutorial_toy_example.html">Toy example</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_acm.html">ACM categories</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial_dblp.html">DBLP exploration</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Landmarks Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#Lincs-Researchers">Lincs Researchers</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#List-of-DBLP-researchers">List of DBLP researchers</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#List-of-Lincs-Members">List of Lincs Members</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#DBLP-Gismo">DBLP Gismo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Construction-of-a-full-Gismo-on-authors">Construction of a full Gismo on authors</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Using-landmarks-to-shrink-a-source">Using landmarks to shrink a source</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Building-a-small-XGismo">Building a small XGismo</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#Rebuild-landmarks">Rebuild landmarks</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#Lincs-landmarks">Lincs landmarks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#ACM-landmarks">ACM landmarks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#Combining-landmarks">Combining landmarks</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference.html">Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../authors.html">Credits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../history.html">History</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">GISMO</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">Landmarks Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/tutorials/landmarks_tutorial.ipynb.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="Landmarks-Tutorial">
+<h1>Landmarks Tutorial<a class="headerlink" href="#Landmarks-Tutorial" title="Permalink to this heading"></a></h1>
+<p>In this notebook, we will use the landmarks submodule of Gismo to give an interactive description of ACM topics and researchers of the <a class="reference external" href="https://www.lincs.fr">https://www.lincs.fr</a> laboratory.</p>
+<p>This notebook can be used as a blueprint to analyze other group of people under the scope of a topic classification.</p>
+<p>Before starting this topic, it is recommended to have looked at the <a class="reference external" href="https://balouf.github.io/gismo/tutorials/tutorial_acm.html">ACM</a> and <a class="reference external" href="https://balouf.github.io/gismo/tutorials/tutorial_dblp.html">DBLP</a> tutorials.</p>
+<section id="Lincs-Researchers">
+<h2>Lincs Researchers<a class="headerlink" href="#Lincs-Researchers" title="Permalink to this heading"></a></h2>
+<p>In this section, we bind the LINCS researchers with their DBLP id.</p>
+<section id="List-of-DBLP-researchers">
+<h3>List of DBLP researchers<a class="headerlink" href="#List-of-DBLP-researchers" title="Permalink to this heading"></a></h3>
+<p>First, we open the DBLP database (see the <a class="reference external" href="https://balouf.github.io/gismo/tutorials/tutorial_dblp.html">DBLP Tutorial</a> to get your copy of the database).</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">pathlib</span> <span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">&quot;../../../../../../Datasets/DBLP&quot;</span><span class="p">)</span>
+
+<span class="kn">from</span> <span class="nn">gismo.filesource</span> <span class="kn">import</span> <span class="n">FileSource</span>
+<span class="n">source</span> <span class="o">=</span> <span class="n">FileSource</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">&quot;dblp&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">source</span></code> is a list-like object whose entries are dicts that describe articles.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">source</span><span class="p">[</span><span class="mi">1234567</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;type&#39;: &#39;article&#39;,
+ &#39;authors&#39;: [&#39;Andrzej M. Borzyszkowski&#39;, &#39;Philippe Darondeau&#39;],
+ &#39;title&#39;: &#39;Transition systems without transitions.&#39;,
+ &#39;year&#39;: &#39;2005&#39;,
+ &#39;venue&#39;: &#39;Theor. Comput. Sci.&#39;}
+</pre></div></div>
+</div>
+<p>Let’s extract the set of authors. Each author is lowered and spaces are replaced with underscore for better later processing.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">dblp_authors</span> <span class="o">=</span> <span class="p">{</span><span class="n">a</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span> <span class="k">for</span> <span class="n">paper</span> <span class="ow">in</span> <span class="n">source</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">paper</span><span class="p">[</span><span class="s1">&#39;authors&#39;</span><span class="p">]}</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Fabien_Mathieu&quot;</span> <span class="ow">in</span> <span class="n">dblp_authors</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;Fabin_Mathieu&quot;</span> <span class="ow">in</span> <span class="n">dblp_authors</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+False
+</pre></div></div>
+</div>
+</section>
+<section id="List-of-Lincs-Members">
+<h3>List of Lincs Members<a class="headerlink" href="#List-of-Lincs-Members" title="Permalink to this heading"></a></h3>
+<p>First we get a copy of the LINCS webpage that tells its researchers and feed it to BeautifulSoup</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">requests</span>
+<span class="kn">from</span> <span class="nn">bs4</span> <span class="kn">import</span> <span class="n">BeautifulSoup</span> <span class="k">as</span> <span class="n">bs</span>
+<span class="n">soup</span> <span class="o">=</span> <span class="n">bs</span><span class="p">(</span><span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;https://www.lincs.fr/people/&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We make a function to convert table rows of the HTML page into researcher dict. Each dict will have a <em>name</em> (display name) and a <em>dblp</em> (DBLP id) entry.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">bof.fuzz</span> <span class="kn">import</span> <span class="n">Process</span>
+
+<span class="n">p</span> <span class="o">=</span> <span class="n">Process</span><span class="p">()</span>
+<span class="n">p</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">dblp_authors</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">row2dict</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">dblp_authors</span><span class="p">,</span> <span class="n">manual</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">    Soup 2 dict conversion</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    line: soup</span>
+<span class="sd">        The row to convert</span>
+<span class="sd">    dblp_authors: set</span>
+<span class="sd">        The list of DBLP authors</span>
+<span class="sd">    manual: dict</span>
+<span class="sd">        Manual associations between name and id</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        A dict shaped like {&#39;name&#39;: &quot;John Doe&quot;, &#39;dblp&#39;: &quot;john_doe&quot;}</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="k">if</span> <span class="n">manual</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">manual</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="c1"># name extraction</span>
+    <span class="n">row</span> <span class="o">=</span> <span class="n">row</span><span class="p">(</span><span class="s1">&#39;td&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">text</span>
+    <span class="c1"># manual association</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">manual</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">&#39;dblp&#39;</span><span class="p">:</span> <span class="n">manual</span><span class="p">[</span><span class="n">name</span><span class="p">]}</span>
+    <span class="c1"># Attempt direct transformation</span>
+    <span class="n">dblp</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">)</span>
+    <span class="c1"># If result exists in dblp, return that</span>
+    <span class="k">if</span> <span class="n">dblp</span> <span class="ow">in</span> <span class="n">dblp_authors</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">&#39;dblp&#39;</span><span class="p">:</span> <span class="n">dblp</span><span class="p">}</span>
+    <span class="c1"># Attempt to use the lincs automatic URL to infer dblp name</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">a</span>
+    <span class="k">if</span> <span class="n">a</span><span class="p">:</span>
+        <span class="n">href</span> <span class="o">=</span> <span class="n">a</span><span class="p">[</span><span class="s1">&#39;href&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39;?more=&#39;</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">href</span> <span class="ow">in</span> <span class="n">dblp_authors</span><span class="p">:</span>
+            <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">&#39;dblp&#39;</span><span class="p">:</span> <span class="n">href</span><span class="p">}</span>
+    <span class="c1"># last chance: use bof to guess the good answer.</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;No direct dblp entry found for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">, start fuzzy search&quot;</span><span class="p">)</span>
+    <span class="n">candidate</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">extractOne</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">&quot; &quot;</span><span class="p">,</span> <span class="s2">&quot;_&quot;</span><span class="p">))</span>
+<span class="c1">#     candidates = get_close_matches(name.lower().replace(&quot; &quot;, &quot;_&quot;), candidates, cutoff=0.3)</span>
+    <span class="k">if</span> <span class="n">candidate</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Found candidate: </span><span class="si">{</span><span class="n">candidate</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="n">dblp</span> <span class="o">=</span> <span class="n">candidate</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">&#39;dblp&#39;</span><span class="p">:</span> <span class="n">dblp</span><span class="p">}</span>
+    <span class="c1"># If all failed, return empty id</span>
+    <span class="k">return</span> <span class="p">{</span><span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="n">name</span><span class="p">,</span> <span class="s1">&#39;dblp&#39;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>The manual override below was actually populated by executing the cell afterwards and iterating until all things were OK.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">manual</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;Giovanni Pau&quot;</span><span class="p">:</span> <span class="s2">&quot;Giovanni_Pau_0001&quot;</span><span class="p">}</span>
+</pre></div>
+</div>
+</div>
+<p>The actual construction of the list of LINCS researchers.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lincs</span> <span class="o">=</span> <span class="p">[</span><span class="n">row2dict</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">dblp_authors</span><span class="p">,</span> <span class="n">manual</span><span class="p">)</span> <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">soup</span><span class="p">(</span><span class="s1">&#39;table&#39;</span><span class="p">)[:</span><span class="mi">2</span><span class="p">]</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">table</span><span class="p">(</span><span class="s1">&#39;tr&#39;</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+No direct dblp entry found for Ana Bušić, start fuzzy search
+Found candidate: (&#39;Ana_Busic&#39;, 41.666666666666664)
+No direct dblp entry found for Chung Shue (Calvin) Chen, start fuzzy search
+Found candidate: (&#39;Chung_Shue_Chen&#39;, 48.07692307692308)
+No direct dblp entry found for Joaquin Garcia-Alfaro, start fuzzy search
+Found candidate: (&#39;Joaquin_Garcia&#39;, 65.51724137931035)
+No direct dblp entry found for Remi Varloot, start fuzzy search
+Found candidate: (&#39;Rémi_Varloot&#39;, 68.42105263157895)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lincs</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[{&#39;name&#39;: &#39;Alonso Silva&#39;, &#39;dblp&#39;: &#39;Alonso_Silva&#39;},
+ {&#39;name&#39;: &#39;Ana Bušić&#39;, &#39;dblp&#39;: &#39;Ana_Busic&#39;},
+ {&#39;name&#39;: &#39;Anaïs Vergne&#39;, &#39;dblp&#39;: &#39;Anaïs_Vergne&#39;},
+ {&#39;name&#39;: &#39;Bartek Blaszczyszyn&#39;, &#39;dblp&#39;: &#39;Bartek_Blaszczyszyn&#39;},
+ {&#39;name&#39;: &#39;Chung Shue (Calvin) Chen&#39;, &#39;dblp&#39;: &#39;Chung_Shue_Chen&#39;},
+ {&#39;name&#39;: &#39;Daniel Kofman&#39;, &#39;dblp&#39;: &#39;Daniel_Kofman&#39;},
+ {&#39;name&#39;: &#39;Eitan Altman&#39;, &#39;dblp&#39;: &#39;Eitan_Altman&#39;},
+ {&#39;name&#39;: &#39;François Baccelli&#39;, &#39;dblp&#39;: &#39;François_Baccelli&#39;},
+ {&#39;name&#39;: &#39;Laurent Decreusefond&#39;, &#39;dblp&#39;: &#39;Laurent_Decreusefond&#39;},
+ {&#39;name&#39;: &#39;Ludovic Noirie&#39;, &#39;dblp&#39;: &#39;Ludovic_Noirie&#39;},
+ {&#39;name&#39;: &#39;Makhlouf Hadji&#39;, &#39;dblp&#39;: &#39;Makhlouf_Hadji&#39;},
+ {&#39;name&#39;: &#39;Marc Lelarge&#39;, &#39;dblp&#39;: &#39;Marc_Lelarge&#39;},
+ {&#39;name&#39;: &#39;Marceau Coupechoux&#39;, &#39;dblp&#39;: &#39;Marceau_Coupechoux&#39;},
+ {&#39;name&#39;: &#39;Maria Potop-Butucaru&#39;, &#39;dblp&#39;: &#39;Maria_Potop-Butucaru&#39;},
+ {&#39;name&#39;: &#39;Petr Kuznetsov&#39;, &#39;dblp&#39;: &#39;Petr_Kuznetsov&#39;},
+ {&#39;name&#39;: &#39;Philippe Jacquet&#39;, &#39;dblp&#39;: &#39;Philippe_Jacquet&#39;},
+ {&#39;name&#39;: &#39;Philippe Martins&#39;, &#39;dblp&#39;: &#39;Philippe_Martins&#39;},
+ {&#39;name&#39;: &#39;Renata Teixeira&#39;, &#39;dblp&#39;: &#39;Renata_Teixeira&#39;},
+ {&#39;name&#39;: &#39;Serge Fdida&#39;, &#39;dblp&#39;: &#39;Serge_Fdida&#39;},
+ {&#39;name&#39;: &#39;Sébastien Tixeuil&#39;, &#39;dblp&#39;: &#39;Sébastien_Tixeuil&#39;},
+ {&#39;name&#39;: &#39;Thomas Bonald&#39;, &#39;dblp&#39;: &#39;Thomas_Bonald&#39;},
+ {&#39;name&#39;: &#39;Timur Friedman&#39;, &#39;dblp&#39;: &#39;Timur_Friedman&#39;},
+ {&#39;name&#39;: &#39;Andrea Araldo&#39;, &#39;dblp&#39;: &#39;Andrea_Araldo&#39;},
+ {&#39;name&#39;: &#39;Andrea Marcano&#39;, &#39;dblp&#39;: &#39;Andrea_Marcano&#39;},
+ {&#39;name&#39;: &#39;Dimitrios Milioris&#39;, &#39;dblp&#39;: &#39;Dimitrios_Milioris&#39;},
+ {&#39;name&#39;: &#39;Elie de Panafieu&#39;, &#39;dblp&#39;: &#39;Elie_de_Panafieu&#39;},
+ {&#39;name&#39;: &#39;Fabio Pianese&#39;, &#39;dblp&#39;: &#39;Fabio_Pianese&#39;},
+ {&#39;name&#39;: &#39;Francesca Bassi&#39;, &#39;dblp&#39;: &#39;Francesca_Bassi&#39;},
+ {&#39;name&#39;: &#39;François Durand&#39;, &#39;dblp&#39;: &#39;François_Durand&#39;},
+ {&#39;name&#39;: &#39;Joaquin Garcia-Alfaro&#39;, &#39;dblp&#39;: &#39;Joaquin_Garcia&#39;},
+ {&#39;name&#39;: &#39;Leonardo Linguaglossa&#39;, &#39;dblp&#39;: &#39;Leonardo_Linguaglossa&#39;},
+ {&#39;name&#39;: &#39;Lorenzo Maggi&#39;, &#39;dblp&#39;: &#39;Lorenzo_Maggi&#39;},
+ {&#39;name&#39;: &#39;Luis Uzeda Garcia&#39;, &#39;dblp&#39;: &#39;Luis_Uzeda_Garcia&#39;},
+ {&#39;name&#39;: &#39;Marc-Olivier Buob&#39;, &#39;dblp&#39;: &#39;Marc-Olivier_Buob&#39;},
+ {&#39;name&#39;: &#39;Mauro Sozio&#39;, &#39;dblp&#39;: &#39;Mauro_Sozio&#39;},
+ {&#39;name&#39;: &#39;Natalya Rozhnova&#39;, &#39;dblp&#39;: &#39;Natalya_Rozhnova&#39;},
+ {&#39;name&#39;: &#39;Remi Varloot&#39;, &#39;dblp&#39;: &#39;Rémi_Varloot&#39;},
+ {&#39;name&#39;: &#39;Sara Ayoubi&#39;, &#39;dblp&#39;: &#39;Sara_Ayoubi&#39;},
+ {&#39;name&#39;: &#39;Stefano Paris&#39;, &#39;dblp&#39;: &#39;Stefano_Paris&#39;},
+ {&#39;name&#39;: &#39;Tianzhu Zhang&#39;, &#39;dblp&#39;: &#39;Tianzhu_Zhang&#39;},
+ {&#39;name&#39;: &#39;Tijani Chahed&#39;, &#39;dblp&#39;: &#39;Tijani_Chahed&#39;}]
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="DBLP-Gismo">
+<h2>DBLP Gismo<a class="headerlink" href="#DBLP-Gismo" title="Permalink to this heading"></a></h2>
+<p>In this Section, we use Landmarks to construct a small XGismo focused around the LINCS researchers. In details: - We construct a large Gismo between articles and researchers, exactly like in the DBLP tutorial; - We use landmarks to extract a (much smaller) list of articles based on collaboration proximity. - We build a XGismo between researchers and keywords from this smaller source.</p>
+<section id="Construction-of-a-full-Gismo-on-authors">
+<h3>Construction of a full Gismo on authors<a class="headerlink" href="#Construction-of-a-full-Gismo-on-authors" title="Permalink to this heading"></a></h3>
+<p>This part is similar to the one from the DBLP tutorial.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.corpus</span> <span class="kn">import</span> <span class="n">Corpus</span>
+<span class="kn">from</span> <span class="nn">gismo.embedding</span> <span class="kn">import</span> <span class="n">Embedding</span>
+<span class="kn">from</span> <span class="nn">gismo.gismo</span> <span class="kn">import</span> <span class="n">Gismo</span>
+<span class="kn">from</span> <span class="nn">sklearn.feature_extraction.text</span> <span class="kn">import</span> <span class="n">CountVectorizer</span>
+<span class="n">vectorizer_author</span> <span class="o">=</span> <span class="n">CountVectorizer</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">preprocessor</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span><span class="n">x</span><span class="p">,</span> <span class="n">tokenizer</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">to_authors_text</span><span class="p">(</span><span class="n">dic</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">a</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">,</span> <span class="s1">&#39;_&#39;</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">dic</span><span class="p">[</span><span class="s1">&#39;authors&#39;</span><span class="p">]])</span>
+<span class="n">corpus</span> <span class="o">=</span> <span class="n">Corpus</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">to_text</span><span class="o">=</span><span class="n">to_authors_text</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">try</span><span class="p">:</span>
+    <span class="n">embedding</span> <span class="o">=</span> <span class="n">Embedding</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">&quot;dblp_aut_embedding&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+<span class="k">except</span><span class="p">:</span>
+    <span class="n">embedding</span> <span class="o">=</span> <span class="n">Embedding</span><span class="p">(</span><span class="n">vectorizer</span><span class="o">=</span><span class="n">vectorizer_author</span><span class="p">)</span>
+    <span class="n">embedding</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">corpus</span><span class="p">)</span>
+    <span class="n">embedding</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">&quot;dblp_aut_embedding&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gismo</span> <span class="o">=</span> <span class="n">Gismo</span><span class="p">(</span><span class="n">corpus</span><span class="p">,</span> <span class="n">embedding</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Given the size of the dataset, processing a query can take about one second.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;Fabien_Mathieu&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.post_processing</span> <span class="kn">import</span> <span class="n">post_features_cluster_print</span>
+<span class="n">gismo</span><span class="o">.</span><span class="n">post_features_cluster</span> <span class="o">=</span> <span class="n">post_features_cluster_print</span>
+<span class="n">gismo</span><span class="o">.</span><span class="n">get_features_by_cluster</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+ F: 0.02. R: 0.25. S: 0.74.
+- F: 0.03. R: 0.25. S: 0.72.
+-- F: 0.04. R: 0.24. S: 0.72.
+--- F: 0.06. R: 0.21. S: 0.67.
+---- F: 0.06. R: 0.19. S: 0.61.
+----- F: 0.25. R: 0.18. S: 0.55.
+------ F: 0.30. R: 0.18. S: 0.58.
+------- F: 0.42. R: 0.15. S: 0.82.
+-------- Fabien_Mathieu (R: 0.11; S: 1.00)
+-------- F: 0.61. R: 0.04. S: 0.43.
+--------- Laurent_Viennot (R: 0.02; S: 0.47)
+--------- F: 0.70. R: 0.02. S: 0.36.
+---------- Diego_Perino (R: 0.01; S: 0.42)
+---------- Yacine_Boufkhad (R: 0.01; S: 0.30)
+------- F: 0.77. R: 0.03. S: 0.36.
+-------- Julien_Reynier (R: 0.01; S: 0.37)
+-------- Fabien_de_Montgolfier (R: 0.01; S: 0.38)
+-------- Anh-Tuan_Gai (R: 0.01; S: 0.29)
+------ Gheorghe_Postelnicu (R: 0.00; S: 0.19)
+----- F: 0.33. R: 0.01. S: 0.29.
+------ The_Dang_Huynh (R: 0.01; S: 0.28)
+------ Dohy_Hong (R: 0.00; S: 0.18)
+---- F: 0.93. R: 0.02. S: 0.32.
+----- Ludovic_Noirie (R: 0.01; S: 0.34)
+----- François_Durand (R: 0.01; S: 0.32)
+--- F: 0.40. R: 0.02. S: 0.34.
+---- F: 0.58. R: 0.02. S: 0.33.
+----- Céline_Comte (R: 0.01; S: 0.32)
+----- Thomas_Bonald (R: 0.01; S: 0.24)
+---- Anne_Bouillard (R: 0.00; S: 0.21)
+--- Nidhi_Hegde_0001 (R: 0.00; S: 0.21)
+-- F: 1.00. R: 0.01. S: 0.24.
+--- Ilkka_Norros (R: 0.01; S: 0.24)
+--- François_Baccelli (R: 0.01; S: 0.24)
+- Mohamed_Bouklit (R: 0.01; S: 0.19)
+</pre></div></div>
+</div>
+</section>
+<section id="Using-landmarks-to-shrink-a-source">
+<h3>Using landmarks to shrink a source<a class="headerlink" href="#Using-landmarks-to-shrink-a-source" title="Permalink to this heading"></a></h3>
+<p>To reduce the size of the dataset, we make landmarks out of the researchers, and we credit each entry with a budget of 2,000 articles.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.landmarks</span> <span class="kn">import</span> <span class="n">Landmarks</span>
+<span class="n">lincs_landmarks_full</span> <span class="o">=</span> <span class="n">Landmarks</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">lincs</span><span class="p">,</span> <span class="n">to_text</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s1">&#39;dblp&#39;</span><span class="p">],</span>
+                                 <span class="n">x_density</span><span class="o">=</span><span class="mi">2000</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We launch the computation of the source. This takes a couple of minutes, as a ranking diffusion needs to be performed for all researchers.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">logging</span>
+<span class="n">logging</span><span class="o">.</span><span class="n">basicConfig</span><span class="p">()</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">logging</span><span class="o">.</span><span class="n">getLogger</span><span class="p">(</span><span class="s2">&quot;Gismo&quot;</span><span class="p">)</span>
+<span class="n">log</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">level</span><span class="o">=</span><span class="n">logging</span><span class="o">.</span><span class="n">DEBUG</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reduced_source</span> <span class="o">=</span> <span class="n">lincs_landmarks_full</span><span class="o">.</span><span class="n">get_reduced_source</span><span class="p">(</span><span class="n">gismo</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+INFO:Gismo:Start computation of 41 landmarks.
+DEBUG:Gismo:Processing Alonso_Silva.
+DEBUG:Gismo:Landmarks of Alonso_Silva computed.
+DEBUG:Gismo:Processing Ana_Busic.
+DEBUG:Gismo:Landmarks of Ana_Busic computed.
+DEBUG:Gismo:Processing Anaïs_Vergne.
+DEBUG:Gismo:Landmarks of Anaïs_Vergne computed.
+DEBUG:Gismo:Processing Bartek_Blaszczyszyn.
+DEBUG:Gismo:Landmarks of Bartek_Blaszczyszyn computed.
+DEBUG:Gismo:Processing Chung_Shue_Chen.
+DEBUG:Gismo:Landmarks of Chung_Shue_Chen computed.
+DEBUG:Gismo:Processing Daniel_Kofman.
+DEBUG:Gismo:Landmarks of Daniel_Kofman computed.
+DEBUG:Gismo:Processing Eitan_Altman.
+DEBUG:Gismo:Landmarks of Eitan_Altman computed.
+DEBUG:Gismo:Processing François_Baccelli.
+DEBUG:Gismo:Landmarks of François_Baccelli computed.
+DEBUG:Gismo:Processing Laurent_Decreusefond.
+DEBUG:Gismo:Landmarks of Laurent_Decreusefond computed.
+DEBUG:Gismo:Processing Ludovic_Noirie.
+DEBUG:Gismo:Landmarks of Ludovic_Noirie computed.
+DEBUG:Gismo:Processing Makhlouf_Hadji.
+DEBUG:Gismo:Landmarks of Makhlouf_Hadji computed.
+DEBUG:Gismo:Processing Marc_Lelarge.
+DEBUG:Gismo:Landmarks of Marc_Lelarge computed.
+DEBUG:Gismo:Processing Marceau_Coupechoux.
+DEBUG:Gismo:Landmarks of Marceau_Coupechoux computed.
+DEBUG:Gismo:Processing Maria_Potop-Butucaru.
+DEBUG:Gismo:Landmarks of Maria_Potop-Butucaru computed.
+DEBUG:Gismo:Processing Petr_Kuznetsov.
+DEBUG:Gismo:Landmarks of Petr_Kuznetsov computed.
+DEBUG:Gismo:Processing Philippe_Jacquet.
+DEBUG:Gismo:Landmarks of Philippe_Jacquet computed.
+DEBUG:Gismo:Processing Philippe_Martins.
+DEBUG:Gismo:Landmarks of Philippe_Martins computed.
+DEBUG:Gismo:Processing Renata_Teixeira.
+DEBUG:Gismo:Landmarks of Renata_Teixeira computed.
+DEBUG:Gismo:Processing Serge_Fdida.
+DEBUG:Gismo:Landmarks of Serge_Fdida computed.
+DEBUG:Gismo:Processing Sébastien_Tixeuil.
+DEBUG:Gismo:Landmarks of Sébastien_Tixeuil computed.
+DEBUG:Gismo:Processing Thomas_Bonald.
+DEBUG:Gismo:Landmarks of Thomas_Bonald computed.
+DEBUG:Gismo:Processing Timur_Friedman.
+DEBUG:Gismo:Landmarks of Timur_Friedman computed.
+DEBUG:Gismo:Processing Andrea_Araldo.
+DEBUG:Gismo:Landmarks of Andrea_Araldo computed.
+DEBUG:Gismo:Processing Andrea_Marcano.
+DEBUG:Gismo:Landmarks of Andrea_Marcano computed.
+DEBUG:Gismo:Processing Dimitrios_Milioris.
+DEBUG:Gismo:Landmarks of Dimitrios_Milioris computed.
+DEBUG:Gismo:Processing Elie_de_Panafieu.
+DEBUG:Gismo:Landmarks of Elie_de_Panafieu computed.
+DEBUG:Gismo:Processing Fabio_Pianese.
+DEBUG:Gismo:Landmarks of Fabio_Pianese computed.
+DEBUG:Gismo:Processing Francesca_Bassi.
+DEBUG:Gismo:Landmarks of Francesca_Bassi computed.
+DEBUG:Gismo:Processing François_Durand.
+DEBUG:Gismo:Landmarks of François_Durand computed.
+DEBUG:Gismo:Processing Joaquin_Garcia.
+DEBUG:Gismo:Landmarks of Joaquin_Garcia computed.
+DEBUG:Gismo:Processing Leonardo_Linguaglossa.
+DEBUG:Gismo:Landmarks of Leonardo_Linguaglossa computed.
+DEBUG:Gismo:Processing Lorenzo_Maggi.
+DEBUG:Gismo:Landmarks of Lorenzo_Maggi computed.
+DEBUG:Gismo:Processing Luis_Uzeda_Garcia.
+DEBUG:Gismo:Landmarks of Luis_Uzeda_Garcia computed.
+DEBUG:Gismo:Processing Marc-Olivier_Buob.
+DEBUG:Gismo:Landmarks of Marc-Olivier_Buob computed.
+DEBUG:Gismo:Processing Mauro_Sozio.
+DEBUG:Gismo:Landmarks of Mauro_Sozio computed.
+DEBUG:Gismo:Processing Natalya_Rozhnova.
+DEBUG:Gismo:Landmarks of Natalya_Rozhnova computed.
+DEBUG:Gismo:Processing Rémi_Varloot.
+DEBUG:Gismo:Landmarks of Rémi_Varloot computed.
+DEBUG:Gismo:Processing Sara_Ayoubi.
+DEBUG:Gismo:Landmarks of Sara_Ayoubi computed.
+DEBUG:Gismo:Processing Stefano_Paris.
+DEBUG:Gismo:Landmarks of Stefano_Paris computed.
+DEBUG:Gismo:Processing Tianzhu_Zhang.
+DEBUG:Gismo:Landmarks of Tianzhu_Zhang computed.
+DEBUG:Gismo:Processing Tijani_Chahed.
+DEBUG:Gismo:Landmarks of Tijani_Chahed computed.
+INFO:Gismo:All landmarks are built.
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Source length went down from </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">source</span><span class="p">)</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">reduced_source</span><span class="p">)</span><span class="si">}</span><span class="s2">.&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+Source length went down from 6232511 to 57267.
+</pre></div></div>
+</div>
+<p>Instead of 6,000,000 all purposes articles, we now have 57,000 articles lying in the neighborhood of the considered researchers. We now can close the file descriptor as we won’t need further access to the original source.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">source</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Building-a-small-XGismo">
+<h3>Building a small XGismo<a class="headerlink" href="#Building-a-small-XGismo" title="Permalink to this heading"></a></h3>
+<section id="Author-Embedding">
+<h4>Author Embedding<a class="headerlink" href="#Author-Embedding" title="Permalink to this heading"></a></h4>
+<p>Author embedding takes a couple of seconds instead of a couple of minutes.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reduced_corpus</span> <span class="o">=</span> <span class="n">Corpus</span><span class="p">(</span><span class="n">reduced_source</span><span class="p">,</span> <span class="n">to_text</span><span class="o">=</span><span class="n">to_authors_text</span><span class="p">)</span>
+<span class="n">reduced_author_embedding</span> <span class="o">=</span> <span class="n">Embedding</span><span class="p">(</span><span class="n">vectorizer</span><span class="o">=</span><span class="n">vectorizer_author</span><span class="p">)</span>
+<span class="n">reduced_author_embedding</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">reduced_corpus</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+C:\Users\fabienma\anaconda3\lib\site-packages\sklearn\feature_extraction\text.py:528: UserWarning: The parameter &#39;token_pattern&#39; will not be used since &#39;tokenizer&#39; is not None&#39;
+  warnings.warn(
+</pre></div></div>
+</div>
+</section>
+<section id="Sanity-Check">
+<h4>Sanity Check<a class="headerlink" href="#Sanity-Check" title="Permalink to this heading"></a></h4>
+<p>We can rebuild a small author Gismo. This part is merely a sanity check to verify that the reduction didn’t change too much things in the vicinity of the LINCS..</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reduced_gismo</span> <span class="o">=</span> <span class="n">Gismo</span><span class="p">(</span><span class="n">reduced_corpus</span><span class="p">,</span> <span class="n">reduced_author_embedding</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Ranking is nearly instant.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reduced_gismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;Fabien_Mathieu&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<p>The results are almost identical to what was returned by the full Gismo.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.post_processing</span> <span class="kn">import</span> <span class="n">post_features_cluster_print</span>
+<span class="n">reduced_gismo</span><span class="o">.</span><span class="n">post_features_cluster</span> <span class="o">=</span> <span class="n">post_features_cluster_print</span>
+<span class="n">reduced_gismo</span><span class="o">.</span><span class="n">get_features_by_cluster</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+ F: 0.02. R: 0.26. S: 0.71.
+- F: 0.03. R: 0.25. S: 0.70.
+-- F: 0.05. R: 0.24. S: 0.69.
+--- F: 0.07. R: 0.19. S: 0.61.
+---- F: 0.25. R: 0.18. S: 0.55.
+----- F: 0.30. R: 0.18. S: 0.58.
+------ F: 0.41. R: 0.15. S: 0.82.
+------- Fabien_Mathieu (R: 0.11; S: 1.00)
+------- F: 0.60. R: 0.04. S: 0.43.
+-------- Laurent_Viennot (R: 0.02; S: 0.46)
+-------- F: 0.69. R: 0.02. S: 0.36.
+--------- Diego_Perino (R: 0.01; S: 0.41)
+--------- Yacine_Boufkhad (R: 0.01; S: 0.29)
+------ F: 0.77. R: 0.03. S: 0.36.
+------- Julien_Reynier (R: 0.01; S: 0.37)
+------- Fabien_de_Montgolfier (R: 0.01; S: 0.37)
+------- Anh-Tuan_Gai (R: 0.01; S: 0.29)
+----- Gheorghe_Postelnicu (R: 0.00; S: 0.19)
+---- F: 0.33. R: 0.01. S: 0.29.
+----- The_Dang_Huynh (R: 0.01; S: 0.28)
+----- Dohy_Hong (R: 0.00; S: 0.18)
+--- F: 0.39. R: 0.02. S: 0.34.
+---- F: 0.58. R: 0.02. S: 0.33.
+----- Céline_Comte (R: 0.01; S: 0.32)
+----- Thomas_Bonald (R: 0.01; S: 0.24)
+---- Anne_Bouillard (R: 0.00; S: 0.21)
+--- F: 0.57. R: 0.02. S: 0.29.
+---- F: 0.94. R: 0.02. S: 0.32.
+----- François_Durand (R: 0.01; S: 0.32)
+----- Ludovic_Noirie (R: 0.01; S: 0.34)
+---- Benoît_Kloeckner (R: 0.00; S: 0.18)
+--- Nidhi_Hegde_0001 (R: 0.00; S: 0.21)
+-- F: 1.00. R: 0.01. S: 0.24.
+--- Ilkka_Norros (R: 0.01; S: 0.24)
+--- François_Baccelli (R: 0.00; S: 0.24)
+- Mohamed_Bouklit (R: 0.01; S: 0.19)
+</pre></div></div>
+</div>
+</section>
+<section id="Word-Embedding">
+<h4>Word Embedding<a class="headerlink" href="#Word-Embedding" title="Permalink to this heading"></a></h4>
+<p>Now we build the word embedding, with the spacy add-on. Takes a couple of minutes instead of a couple of hours.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">spacy</span>
+<span class="c1"># Initialize spacy &#39;en&#39; model, keeping only tagger component needed for lemmatization</span>
+<span class="n">nlp</span> <span class="o">=</span> <span class="n">spacy</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">&#39;en_core_web_sm&#39;</span><span class="p">,</span> <span class="n">disable</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;parser&#39;</span><span class="p">,</span> <span class="s1">&#39;ner&#39;</span><span class="p">])</span>
+<span class="c1"># Who cares about DET and such?</span>
+<span class="n">keep</span> <span class="o">=</span> <span class="p">{</span><span class="s1">&#39;ADJ&#39;</span><span class="p">,</span> <span class="s1">&#39;NOUN&#39;</span><span class="p">,</span> <span class="s1">&#39;NUM&#39;</span><span class="p">,</span> <span class="s1">&#39;PROPN&#39;</span><span class="p">,</span> <span class="s1">&#39;SYM&#39;</span><span class="p">,</span> <span class="s1">&#39;VERB&#39;</span><span class="p">}</span>
+
+<span class="n">preprocessor</span><span class="o">=</span><span class="k">lambda</span> <span class="n">txt</span><span class="p">:</span> <span class="s2">&quot; &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">token</span><span class="o">.</span><span class="n">lemma_</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">token</span> <span class="ow">in</span> <span class="n">nlp</span><span class="p">(</span><span class="n">txt</span><span class="p">)</span>
+                                   <span class="k">if</span> <span class="n">token</span><span class="o">.</span><span class="n">pos_</span> <span class="ow">in</span> <span class="n">keep</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">token</span><span class="o">.</span><span class="n">is_stop</span><span class="p">])</span>
+<span class="n">vectorizer_text</span> <span class="o">=</span> <span class="n">CountVectorizer</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">,</span> <span class="n">min_df</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">max_df</span><span class="o">=</span><span class="mf">.02</span><span class="p">,</span> <span class="n">ngram_range</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">preprocessor</span><span class="o">=</span><span class="n">preprocessor</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">reduced_corpus</span><span class="o">.</span><span class="n">to_text</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span><span class="p">[</span><span class="s1">&#39;title&#39;</span><span class="p">]</span>
+<span class="n">reduced_word_embedding</span> <span class="o">=</span> <span class="n">Embedding</span><span class="p">(</span><span class="n">vectorizer</span><span class="o">=</span><span class="n">vectorizer_text</span><span class="p">)</span>
+<span class="n">reduced_word_embedding</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">reduced_corpus</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="Gathering-pieces-together">
+<h4>Gathering pieces together<a class="headerlink" href="#Gathering-pieces-together" title="Permalink to this heading"></a></h4>
+<p>We can combine the reduced embeddings to build a XGismo between authors and words.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.gismo</span> <span class="kn">import</span> <span class="n">XGismo</span>
+<span class="n">xgismo</span> <span class="o">=</span> <span class="n">XGismo</span><span class="p">(</span><span class="n">x_embedding</span><span class="o">=</span><span class="n">reduced_author_embedding</span><span class="p">,</span> <span class="n">y_embedding</span><span class="o">=</span><span class="n">reduced_word_embedding</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>We can save this for later use.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">filename</span><span class="o">=</span><span class="s2">&quot;reduced_lincs_xgismo&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>The file should be about 53 Mb, whereas a full-size DBLP XGismo is about 4 Gb. What about speed and quality of results?</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;Anne_Bouillard&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+True
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">get_documents_by_rank</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;Anne_Bouillard&#39;,
+ &#39;Paul_Nikolaus&#39;,
+ &#39;Jens_B._Schmitt&#39;,
+ &#39;Bruno_Gaujal&#39;,
+ &#39;Steffen_Bondorf&#39;,
+ &#39;Albert_Benveniste&#39;,
+ &#39;Sidney_Rosario&#39;,
+ &#39;Seyed_Mohammadhossein_Tabatabaee&#39;,
+ &#39;Fabien_Geyer&#39;,
+ &#39;Jean-Yves_Le_Boudec&#39;,
+ &#39;Stefan_Haar&#39;,
+ &#39;Ana_Busic&#39;,
+ &#39;Claude_Jard&#39;,
+ &#39;Giovanni_Stea&#39;,
+ &#39;Jean_Mairesse&#39;,
+ &#39;Eric_Thierry&#39;,
+ &#39;Nico_M._van_Dijk&#39;,
+ &#39;Sean_P._Meyn&#39;,
+ &#39;Zhen_Liu_0001&#39;,
+ &#39;Eitan_Altman&#39;,
+ &#39;François_Baccelli&#39;,
+ &#39;Aurore_Junier&#39;]
+</pre></div></div>
+</div>
+<p>Let’s try some more elaborate display.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[34]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.post_processing</span> <span class="kn">import</span> <span class="n">post_documents_cluster_print</span><span class="p">,</span> <span class="n">post_features_cluster_print</span>
+<span class="n">xgismo</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">distortion</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="n">xgismo</span><span class="o">.</span><span class="n">post_documents_cluster</span> <span class="o">=</span> <span class="n">post_documents_cluster_print</span>
+<span class="n">xgismo</span><span class="o">.</span><span class="n">post_features_cluster</span> <span class="o">=</span> <span class="n">post_features_cluster_print</span>
+<span class="n">xgismo</span><span class="o">.</span><span class="n">get_documents_by_cluster</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+ F: 0.03. R: 0.10. S: 0.76.
+- F: 0.08. R: 0.08. S: 0.71.
+-- F: 0.51. R: 0.07. S: 0.70.
+--- F: 0.69. R: 0.06. S: 0.69.
+---- F: 0.80. R: 0.06. S: 0.68.
+----- F: 0.92. R: 0.06. S: 0.68.
+------ Anne_Bouillard (R: 0.02; S: 0.80)
+------ Paul_Nikolaus (R: 0.01; S: 0.68)
+------ Jens_B._Schmitt (R: 0.01; S: 0.68)
+------ Steffen_Bondorf (R: 0.00; S: 0.63)
+------ Seyed_Mohammadhossein_Tabatabaee (R: 0.00; S: 0.63)
+------ Fabien_Geyer (R: 0.00; S: 0.64)
+------ Jean-Yves_Le_Boudec (R: 0.00; S: 0.68)
+------ Eric_Thierry (R: 0.00; S: 0.69)
+----- Bruno_Gaujal (R: 0.01; S: 0.72)
+---- Giovanni_Stea (R: 0.00; S: 0.66)
+--- Aurore_Junier (R: 0.00; S: 0.51)
+-- F: 0.42. R: 0.02. S: 0.42.
+--- F: 0.48. R: 0.01. S: 0.39.
+---- Ana_Busic (R: 0.00; S: 0.33)
+---- F: 0.52. R: 0.00. S: 0.28.
+----- Nico_M._van_Dijk (R: 0.00; S: 0.23)
+----- Zhen_Liu_0001 (R: 0.00; S: 0.31)
+---- F: 0.73. R: 0.01. S: 0.34.
+----- Sean_P._Meyn (R: 0.00; S: 0.25)
+----- Eitan_Altman (R: 0.00; S: 0.42)
+----- François_Baccelli (R: 0.00; S: 0.30)
+--- Jean_Mairesse (R: 0.00; S: 0.31)
+- F: 0.90. R: 0.01. S: 0.29.
+-- F: 0.98. R: 0.01. S: 0.29.
+--- Albert_Benveniste (R: 0.00; S: 0.28)
+--- Sidney_Rosario (R: 0.00; S: 0.28)
+--- Stefan_Haar (R: 0.00; S: 0.32)
+-- Claude_Jard (R: 0.00; S: 0.32)
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[35]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">get_features_by_cluster</span><span class="p">(</span><span class="n">target_k</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">resolution</span><span class="o">=</span><span class="mf">.5</span><span class="p">,</span> <span class="n">distortion</span><span class="o">=</span><span class="mf">.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+ F: 0.35. R: 0.21. S: 0.91.
+- F: 0.49. R: 0.17. S: 0.88.
+-- F: 0.75. R: 0.13. S: 0.84.
+--- network calculus (R: 0.05; S: 0.87)
+--- calculus (R: 0.04; S: 0.87)
+--- stochastic network calculus (R: 0.02; S: 0.76)
+--- stochastic network (R: 0.01; S: 0.72)
+--- multiplexing (R: 0.01; S: 0.80)
+-- free choice (R: 0.01; S: 0.72)
+-- ospf (R: 0.01; S: 0.56)
+-- end (R: 0.01; S: 0.63)
+- orchestrations (R: 0.03; S: 0.51)
+- stochastic (R: 0.01; S: 0.51)
+</pre></div></div>
+</div>
+</section>
+</section>
+</section>
+<section id="Rebuild-landmarks">
+<h2>Rebuild landmarks<a class="headerlink" href="#Rebuild-landmarks" title="Permalink to this heading"></a></h2>
+<section id="Lincs-landmarks">
+<h3>Lincs landmarks<a class="headerlink" href="#Lincs-landmarks" title="Permalink to this heading"></a></h3>
+<p>We can rebuild Lincs landmarks on the XGismo.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[36]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">lincs_landmarks</span> <span class="o">=</span> <span class="n">Landmarks</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">lincs</span><span class="p">,</span> <span class="n">to_text</span><span class="o">=</span><span class="k">lambda</span> <span class="n">x</span><span class="p">:</span> <span class="n">x</span><span class="p">[</span><span class="s1">&#39;dblp&#39;</span><span class="p">],</span>
+                           <span class="n">rank</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">g</span><span class="p">,</span> <span class="n">q</span><span class="p">:</span> <span class="n">g</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xgismo</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+INFO:Gismo:Start computation of 41 landmarks.
+DEBUG:Gismo:Processing Alonso_Silva.
+DEBUG:Gismo:Landmarks of Alonso_Silva computed.
+DEBUG:Gismo:Processing Ana_Busic.
+DEBUG:Gismo:Landmarks of Ana_Busic computed.
+DEBUG:Gismo:Processing Anaïs_Vergne.
+DEBUG:Gismo:Landmarks of Anaïs_Vergne computed.
+DEBUG:Gismo:Processing Bartek_Blaszczyszyn.
+DEBUG:Gismo:Landmarks of Bartek_Blaszczyszyn computed.
+DEBUG:Gismo:Processing Chung_Shue_Chen.
+DEBUG:Gismo:Landmarks of Chung_Shue_Chen computed.
+DEBUG:Gismo:Processing Daniel_Kofman.
+DEBUG:Gismo:Landmarks of Daniel_Kofman computed.
+DEBUG:Gismo:Processing Eitan_Altman.
+DEBUG:Gismo:Landmarks of Eitan_Altman computed.
+DEBUG:Gismo:Processing François_Baccelli.
+DEBUG:Gismo:Landmarks of François_Baccelli computed.
+DEBUG:Gismo:Processing Laurent_Decreusefond.
+DEBUG:Gismo:Landmarks of Laurent_Decreusefond computed.
+DEBUG:Gismo:Processing Ludovic_Noirie.
+DEBUG:Gismo:Landmarks of Ludovic_Noirie computed.
+DEBUG:Gismo:Processing Makhlouf_Hadji.
+DEBUG:Gismo:Landmarks of Makhlouf_Hadji computed.
+DEBUG:Gismo:Processing Marc_Lelarge.
+DEBUG:Gismo:Landmarks of Marc_Lelarge computed.
+DEBUG:Gismo:Processing Marceau_Coupechoux.
+DEBUG:Gismo:Landmarks of Marceau_Coupechoux computed.
+DEBUG:Gismo:Processing Maria_Potop-Butucaru.
+DEBUG:Gismo:Landmarks of Maria_Potop-Butucaru computed.
+DEBUG:Gismo:Processing Petr_Kuznetsov.
+DEBUG:Gismo:Landmarks of Petr_Kuznetsov computed.
+DEBUG:Gismo:Processing Philippe_Jacquet.
+DEBUG:Gismo:Landmarks of Philippe_Jacquet computed.
+DEBUG:Gismo:Processing Philippe_Martins.
+DEBUG:Gismo:Landmarks of Philippe_Martins computed.
+DEBUG:Gismo:Processing Renata_Teixeira.
+DEBUG:Gismo:Landmarks of Renata_Teixeira computed.
+DEBUG:Gismo:Processing Serge_Fdida.
+DEBUG:Gismo:Landmarks of Serge_Fdida computed.
+DEBUG:Gismo:Processing Sébastien_Tixeuil.
+DEBUG:Gismo:Landmarks of Sébastien_Tixeuil computed.
+DEBUG:Gismo:Processing Thomas_Bonald.
+DEBUG:Gismo:Landmarks of Thomas_Bonald computed.
+DEBUG:Gismo:Processing Timur_Friedman.
+DEBUG:Gismo:Landmarks of Timur_Friedman computed.
+DEBUG:Gismo:Processing Andrea_Araldo.
+DEBUG:Gismo:Landmarks of Andrea_Araldo computed.
+DEBUG:Gismo:Processing Andrea_Marcano.
+DEBUG:Gismo:Landmarks of Andrea_Marcano computed.
+DEBUG:Gismo:Processing Dimitrios_Milioris.
+DEBUG:Gismo:Landmarks of Dimitrios_Milioris computed.
+DEBUG:Gismo:Processing Elie_de_Panafieu.
+DEBUG:Gismo:Landmarks of Elie_de_Panafieu computed.
+DEBUG:Gismo:Processing Fabio_Pianese.
+DEBUG:Gismo:Landmarks of Fabio_Pianese computed.
+DEBUG:Gismo:Processing Francesca_Bassi.
+DEBUG:Gismo:Landmarks of Francesca_Bassi computed.
+DEBUG:Gismo:Processing François_Durand.
+DEBUG:Gismo:Landmarks of François_Durand computed.
+DEBUG:Gismo:Processing Joaquin_Garcia.
+DEBUG:Gismo:Landmarks of Joaquin_Garcia computed.
+DEBUG:Gismo:Processing Leonardo_Linguaglossa.
+DEBUG:Gismo:Landmarks of Leonardo_Linguaglossa computed.
+DEBUG:Gismo:Processing Lorenzo_Maggi.
+DEBUG:Gismo:Landmarks of Lorenzo_Maggi computed.
+DEBUG:Gismo:Processing Luis_Uzeda_Garcia.
+DEBUG:Gismo:Landmarks of Luis_Uzeda_Garcia computed.
+DEBUG:Gismo:Processing Marc-Olivier_Buob.
+DEBUG:Gismo:Landmarks of Marc-Olivier_Buob computed.
+DEBUG:Gismo:Processing Mauro_Sozio.
+DEBUG:Gismo:Landmarks of Mauro_Sozio computed.
+DEBUG:Gismo:Processing Natalya_Rozhnova.
+DEBUG:Gismo:Landmarks of Natalya_Rozhnova computed.
+DEBUG:Gismo:Processing Rémi_Varloot.
+DEBUG:Gismo:Landmarks of Rémi_Varloot computed.
+DEBUG:Gismo:Processing Sara_Ayoubi.
+DEBUG:Gismo:Landmarks of Sara_Ayoubi computed.
+DEBUG:Gismo:Processing Stefano_Paris.
+DEBUG:Gismo:Landmarks of Stefano_Paris computed.
+DEBUG:Gismo:Processing Tianzhu_Zhang.
+DEBUG:Gismo:Landmarks of Tianzhu_Zhang computed.
+DEBUG:Gismo:Processing Tijani_Chahed.
+DEBUG:Gismo:Landmarks of Tijani_Chahed computed.
+INFO:Gismo:All landmarks are built.
+</pre></div></div>
+</div>
+<p>We can extract the Lincs researchers that the most similar to a given researcher (not necessarily from Lincs).</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;Anne_Bouillard&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">post_item</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">l</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s1">&#39;name&#39;</span><span class="p">]</span>
+<span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_rank</span><span class="p">(</span><span class="n">xgismo</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[37]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;Elie de Panafieu&#39;,
+ &#39;Ana Bušić&#39;,
+ &#39;Remi Varloot&#39;,
+ &#39;Marc-Olivier Buob&#39;,
+ &#39;François Baccelli&#39;,
+ &#39;Eitan Altman&#39;,
+ &#39;Philippe Jacquet&#39;,
+ &#39;Alonso Silva&#39;,
+ &#39;Marc Lelarge&#39;,
+ &#39;Dimitrios Milioris&#39;,
+ &#39;Tijani Chahed&#39;,
+ &#39;Bartek Blaszczyszyn&#39;,
+ &#39;Thomas Bonald&#39;]
+</pre></div></div>
+</div>
+<p>We can also use a keyword query, and organize the results in clusters.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[38]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;Anne_Bouillard&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="kn">from</span> <span class="nn">gismo.post_processing</span> <span class="kn">import</span> <span class="n">post_landmarks_cluster_print</span>
+<span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">post_cluster</span> <span class="o">=</span> <span class="n">post_landmarks_cluster_print</span>
+<span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_cluster</span><span class="p">(</span><span class="n">xgismo</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mf">.5</span><span class="p">,</span> <span class="n">target_k</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+ F: 0.25.
+- Elie de Panafieu
+- F: 0.35.
+-- F: 0.36.
+--- Ana Bušić
+--- Remi Varloot
+--- Marc-Olivier Buob
+-- F: 0.53.
+--- François Baccelli
+--- Eitan Altman
+</pre></div></div>
+</div>
+</section>
+<section id="ACM-landmarks">
+<h3>ACM landmarks<a class="headerlink" href="#ACM-landmarks" title="Permalink to this heading"></a></h3>
+<p>We can build other landmarks using the ACM categories. This will enable to describe things in term of categories.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[39]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.datasets.acm</span> <span class="kn">import</span> <span class="n">get_acm</span><span class="p">,</span> <span class="n">flatten_acm</span>
+<span class="n">acm</span> <span class="o">=</span> <span class="n">flatten_acm</span><span class="p">(</span><span class="n">get_acm</span><span class="p">(),</span> <span class="n">min_size</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[40]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">acm_landmarks</span> <span class="o">=</span> <span class="n">Landmarks</span><span class="p">(</span><span class="n">acm</span><span class="p">,</span> <span class="n">to_text</span><span class="o">=</span><span class="k">lambda</span> <span class="n">e</span><span class="p">:</span> <span class="n">e</span><span class="p">[</span><span class="s1">&#39;query&#39;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[41]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">log</span><span class="o">.</span><span class="n">setLevel</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">INFO</span><span class="p">)</span>
+<span class="n">acm_landmarks</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">xgismo</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+INFO:Gismo:Start computation of 113 landmarks.
+INFO:Gismo:All landmarks are built.
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;Fabien_Mathieu&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">acm_landmarks</span><span class="o">.</span><span class="n">post_item</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">l</span><span class="p">,</span> <span class="n">i</span><span class="p">:</span> <span class="n">l</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s1">&#39;name&#39;</span><span class="p">]</span>
+<span class="n">acm_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_rank</span><span class="p">(</span><span class="n">xgismo</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mf">.5</span><span class="p">,</span> <span class="n">target_k</span><span class="o">=</span><span class="mf">1.2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[42]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+[&#39;Graph theory&#39;,
+ &#39;Discrete mathematics&#39;,
+ &#39;Contextual software domains&#39;,
+ &#39;Software organization and properties&#39;,
+ &#39;Theory of computation&#39;,
+ &#39;Architectures&#39;,
+ &#39;Software system structures&#39;,
+ &#39;Models of computation&#39;]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[43]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;combinatorics&quot;</span><span class="p">)</span>
+<span class="n">acm_landmarks</span><span class="o">.</span><span class="n">post_cluster</span> <span class="o">=</span> <span class="n">post_landmarks_cluster_print</span>
+<span class="n">acm_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_cluster</span><span class="p">(</span><span class="n">xgismo</span><span class="p">,</span> <span class="n">balance</span><span class="o">=</span><span class="mf">.5</span><span class="p">,</span> <span class="n">target_k</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+ F: 0.65.
+- F: 0.96.
+-- Discrete mathematics
+-- Graph theory
+- F: 0.74.
+-- F: 0.96.
+--- Symbolic and algebraic algorithms
+--- Symbolic and algebraic manipulation
+--- Numerical analysis
+--- Mathematical analysis
+-- F: 0.92.
+--- Mathematics of computing
+--- Data structures
+--- Design and analysis of algorithms
+--- Models of computation
+--- Theory of computation
+</pre></div></div>
+</div>
+<p>Note that we fully ignore the original ACM category hierarchy. Instead, Gismo builds its own hierarchy tailored to the query.</p>
+</section>
+<section id="Combining-landmarks">
+<h3>Combining landmarks<a class="headerlink" href="#Combining-landmarks" title="Permalink to this heading"></a></h3>
+<p>Through the <code class="docutils literal notranslate"><span class="pre">post_processing</span></code> methods, we can intricate multiple landmarks. For example, the following method associates Lincs researchers and keywords to a tree of ACM categories.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[44]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">gismo.common</span> <span class="kn">import</span> <span class="n">auto_k</span>
+<span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
+<span class="k">def</span> <span class="nf">post_cluster_acm</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">cluster</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">kw_size</span><span class="o">=</span><span class="mf">.3</span><span class="p">,</span> <span class="n">mts_size</span><span class="o">=</span><span class="mf">.5</span><span class="p">):</span>
+    <span class="n">tk_kw</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">kw_size</span>
+    <span class="n">tk_mts</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">mts_size</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">x_direction</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">kws_view</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">vector</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">:]</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">auto_k</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">kws_view</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">max_k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">tk_kw</span><span class="p">)</span>
+    <span class="n">keywords</span> <span class="o">=</span> <span class="p">[</span><span class="n">xgismo</span><span class="o">.</span><span class="n">embedding</span><span class="o">.</span><span class="n">features</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">kws_view</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">kws_view</span><span class="o">.</span><span class="n">data</span><span class="p">)[:</span><span class="n">k</span><span class="p">]]]</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;|</span><span class="si">{</span><span class="s1">&#39;-&#39;</span><span class="o">*</span><span class="n">depth</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cluster</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+            <span class="n">post_cluster_acm</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="n">depth</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">domain</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">cluster</span><span class="o">.</span><span class="n">indice</span><span class="p">][</span><span class="s1">&#39;name&#39;</span><span class="p">]</span>
+        <span class="n">researchers</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_rank</span><span class="p">(</span><span class="n">cluster</span><span class="p">,</span>
+                                                          <span class="n">target_k</span><span class="o">=</span><span class="n">tk_mts</span><span class="p">,</span>
+                                                        <span class="n">distortion</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;|</span><span class="si">{</span><span class="s1">&#39;-&#39;</span><span class="o">*</span><span class="n">depth</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">domain</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">researchers</span><span class="si">}</span><span class="s2">) (</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">keywords</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+<br/></pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[45]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;combinatorics&quot;</span><span class="p">)</span>
+<span class="n">acm_landmarks</span><span class="o">.</span><span class="n">post_cluster</span> <span class="o">=</span> <span class="n">post_cluster_acm</span>
+<span class="n">acm_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_cluster</span><span class="p">(</span><span class="n">xgismo</span><span class="p">,</span> <span class="n">target_k</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+|
+|-
+|-- Discrete mathematics (Elie de Panafieu, Philippe Jacquet) (graph, combinatoric, analytic, random, analytic combinatoric)
+|-- Graph theory (Elie de Panafieu, Philippe Jacquet) (graph, random, complexity, analytic)
+|-
+|--
+|--- Symbolic and algebraic algorithms (Elie de Panafieu, Philippe Jacquet) (analytic, complexity, random, functions, graph)
+|--- Symbolic and algebraic manipulation (Elie de Panafieu, Philippe Jacquet) (analytic, complexity, random, graph, functions, function)
+|--- Numerical analysis (Elie de Panafieu, Philippe Jacquet) (complexity, gröbner basis, basis, gröbner, combinatoric, graph)
+|--- Mathematical analysis (Elie de Panafieu, Philippe Jacquet) (complexity, graph, random, analytic, basis, gröbner basis, gröbner, combinatoric)
+|--
+|--- Mathematics of computing (Elie de Panafieu, Philippe Jacquet) (graph, complexity, random, analytic, combinatoric)
+|--- Data structures (Philippe Jacquet, Elie de Panafieu) (graph, complexity, analytic, structure, random, datum)
+|--- Design and analysis of algorithms (Philippe Jacquet, Elie de Panafieu) (graph, complexity, random, analytic)
+|--- Models of computation (Philippe Jacquet, Elie de Panafieu) (complexity, graph, random, analytic)
+|--- Theory of computation (Philippe Jacquet, Elie de Panafieu) (graph, complexity, random, analytic)
+</pre></div></div>
+</div>
+<p>Conversely, one can associate ACM categories and keywords to a tree of Lincs researchers.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[46]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">post_cluster_lincs</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">cluster</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">kw_size</span><span class="o">=</span><span class="mf">.3</span><span class="p">,</span> <span class="n">acm_size</span><span class="o">=</span><span class="mf">.5</span><span class="p">):</span>
+    <span class="n">tk_kw</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">kw_size</span>
+    <span class="n">tk_acm</span> <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="n">acm_size</span>
+    <span class="n">n</span> <span class="o">=</span> <span class="n">l</span><span class="o">.</span><span class="n">x_direction</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="n">kws_view</span> <span class="o">=</span> <span class="n">cluster</span><span class="o">.</span><span class="n">vector</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">:]</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="n">auto_k</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">kws_view</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">max_k</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">tk_kw</span><span class="p">)</span>
+    <span class="n">keywords</span> <span class="o">=</span> <span class="p">[</span><span class="n">xgismo</span><span class="o">.</span><span class="n">embedding</span><span class="o">.</span><span class="n">features</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">kws_view</span><span class="o">.</span><span class="n">indices</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">kws_view</span><span class="o">.</span><span class="n">data</span><span class="p">)[:</span><span class="n">k</span><span class="p">]]]</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">cluster</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;|</span><span class="si">{</span><span class="s1">&#39;-&#39;</span><span class="o">*</span><span class="n">depth</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cluster</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+            <span class="n">post_cluster_lincs</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="n">depth</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">researcher</span> <span class="o">=</span> <span class="n">l</span><span class="p">[</span><span class="n">cluster</span><span class="o">.</span><span class="n">indice</span><span class="p">][</span><span class="s1">&#39;name&#39;</span><span class="p">]</span>
+        <span class="n">domains</span> <span class="o">=</span> <span class="s2">&quot;, &quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">acm_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_rank</span><span class="p">(</span><span class="n">cluster</span><span class="p">,</span>
+                                                          <span class="n">target_k</span><span class="o">=</span><span class="n">tk_acm</span><span class="p">,</span>
+                                                        <span class="n">distortion</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;|</span><span class="si">{</span><span class="s1">&#39;-&#39;</span><span class="o">*</span><span class="n">depth</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">researcher</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">domains</span><span class="si">}</span><span class="s2">) (</span><span class="si">{</span><span class="s1">&#39;, &#39;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">keywords</span><span class="p">)</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[47]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">xgismo</span><span class="o">.</span><span class="n">rank</span><span class="p">(</span><span class="s2">&quot;Anne_Bouillard&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">post_cluster</span> <span class="o">=</span> <span class="n">post_cluster_lincs</span>
+<span class="n">lincs_landmarks</span><span class="o">.</span><span class="n">get_landmarks_by_cluster</span><span class="p">(</span><span class="n">xgismo</span><span class="p">,</span> <span class="n">target_k</span><span class="o">=</span><span class="mf">1.4</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+|
+|- Elie de Panafieu (Symbolic and algebraic algorithms, Symbolic and algebraic manipulation, Discrete mathematics, Models of computation, Mathematical analysis, Mathematics of computing, Graph theory, Design and analysis of algorithms, Theory of computation) (network calculus, calculus, analytic, combinatoric, analytic combinatoric, kernels)
+|-
+|-- Ana Bušić (Mathematical analysis, Machine learning algorithms, Mathematics of computing, Symbolic and algebraic algorithms, Symbolic and algebraic manipulation) (stochastic, exact, queue network, perfect, perfect sample, sampling, queue, matching, sample)
+|-- Remi Varloot (Symbolic and algebraic algorithms, Symbolic and algebraic manipulation, Discrete mathematics, Graph theory, Models of computation, Mathematical analysis, Design and analysis of algorithms, Mathematics of computing) (dynamics, glauber dynamics, glauber, random generation, independent sets, sets, independent, speed, generation)
+|-- Marc-Olivier Buob (Symbolic and algebraic algorithms) (space time, pattern, alarm, space, optimal routing, end, log, pattern matching, delays, logs, lightweight)
+|-- François Baccelli (Computer graphics) (stochastic, queue, end, delay, throughput)
+</pre></div></div>
+</div>
+<p>That’s all for this tutorial!</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial_dblp.html" class="btn btn-neutral float-left" title="DBLP exploration" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reference.html" class="btn btn-neutral float-right" title="Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2020, Fabien Mathieu.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
