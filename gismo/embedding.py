@@ -450,8 +450,8 @@ class Embedding(MixInIO):
         ratio: :class:`float`, default .8
             Target compression ratio (quantity of weights to preserve).
         min_degree: :class:`int`, default 10
-            Don't compress rows with less than `mi_degree` entries.
-        max_degree: class:`int`, optional
+            Don't compress rows with less than `min_degree` entries.
+        max_degree: :class:`int`, optional
             If set, rows are allowed at most `max_degree` entries.
 
         Returns

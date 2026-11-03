@@ -5,6 +5,17 @@
 * Rethink distortion on both vectors normalization and IDTF/query trade-off.
 * Accelerate similarity computation (currently sklearn-based) in clustering.
 
+## 0.5.5 (2026-11-03)
+
+* Fix `compress_csr` crash in pure-Python mode (`NUMBA_DISABLE_JIT=1`) when the first row(s) of the matrix are empty.
+* Fix `pip install gismo[spacy]`, which could not be resolved because the `en-core-web-sm` model is not on PyPI.
+  The extra now only installs spacy (>=3.8.12) and is available on Python 3.14.
+  The model, used by some tutorials, can be installed with `python -m spacy download en_core_web_sm`.
+* Python 3.10 support dropped (end of life). Python 3.15 is not supported yet (dill 0.4.1 fails on 3.15).
+* Doctests that query DBLP online are skipped (DBLP has tightened its download rules).
+* Dependencies refreshed, GitHub Actions upgraded (Node 24).
+* Minor documentation fixes (README link to the reference, docstrings).
+
 ## 0.5.4 (2026-02-02)
 
 Python 3.14 support added. Spacy will only be installed for Python < 3.14 until it is fixed.

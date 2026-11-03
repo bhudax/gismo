@@ -13,8 +13,8 @@ def compress_csr(mat, ratio=0.8, min_degree=10, max_degree=None):
     ratio: :class:`float`, default .8
         Target compression ratio (quantity of weights to preserve).
     min_degree: :class:`int`, default 10
-        Don't compress rows with less than `mi_degree` entries.
-    max_degree: class:`int`, optional
+        Don't compress rows with less than `min_degree` entries.
+    max_degree: :class:`int`, optional
         If set, rows are allowed at most `max_degree` entries.
 
     Returns
@@ -146,6 +146,16 @@ def compress_csr(mat, ratio=0.8, min_degree=10, max_degree=None):
             0.06277602, 0.14084908, 0.12307925, 0.17127472, 0.09116019],
            [0.02670808, 0.1592836 , 0.16990041, 0.12534582, 0.17217431,
             0.11027566, 0.116738  , 0.09547953, 0.        , 0.02409458]])
+
+    Empty rows are left untouched, including the first one:
+
+    >>> z = csr_matrix(np.array([[0, 0, 0], [.2, .3, .5], [0, 0, 0], [.1, .6, .3]]))
+    >>> compress_csr(z, ratio=.5, min_degree=1)
+    >>> z.toarray()
+    array([[0., 0., 0.],
+           [0., 0., 1.],
+           [0., 0., 0.],
+           [0., 1., 0.]])
     """
     n, m = mat.shape
     if max_degree is None:
@@ -160,6 +170,7 @@ def compress_csr(mat, ratio=0.8, min_degree=10, max_degree=None):
 def jit_compress(ptrs, indices, datas, n, ratio, min_degree, m):
     in_start = 0
     out_start = 0
+    out_end = 0
 
     for i in range(n):
         in_end = ptrs[i + 1]
