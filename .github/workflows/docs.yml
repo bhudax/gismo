@@ -1,11 +1,17 @@
-# This workflow will generate the docs on each push, and publish them on GitHub Pages if the branch is "master".
+# This workflow builds the Sphinx docs on each push,
+# and deploys them on GitHub Pages (via artifact upload) if the branch is "master".
 
 name: docs
 
-on: [push]
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
 
@@ -34,11 +40,26 @@ jobs:
           uv sync --all-extras
           uv run sphinx-build -a -E -b html docs build
 
-      - name: Deploy Sphinx documentation on Github Pages
-        uses: JamesIves/github-pages-deploy-action@v4
+      - name: Upload artifact
         if: github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: gh-pages
-          folder: build/
-          single-commit: true
+          path: build/
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: "pages"
+      cancel-in-progress: false
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
